@@ -37,22 +37,27 @@ To make the default planisphere models, run the shell script `main_planisphere.s
 
 ### Running in Docker
 
-The scripts need Python 3 with the `cairocffi` and `numpy` packages, and LaTeX to assemble the final PDF documents.
-Rather than installing these yourself, you can run the scripts inside a Docker container, using the `Dockerfile`
-and `docker-compose.yml` in this repository. The container uses Python 3.14 on Debian.
+The scripts need Python 3 with the `cairocffi` and `numpy` packages, and LaTeX
+to assemble the final PDF documents. Rather than installing these yourself, you
+can run the scripts inside a Docker container, using the `Dockerfile` and
+`docker-compose.yml` in this repository. The container uses Python 3.14 on
+Debian.
 
-To build the Docker image, and then make the planisphere models inside a container, run:
+To build the Docker image, and then make the planisphere models inside a
+container, run:
 
 ```
 docker compose build
 docker compose run --rm python
 ```
 
-This runs `main_planisphere.sh --theme default` inside the container, and removes the container when it finishes. The repository directory is shared with the
-container, so the output appears in the `output` directory, replacing any previous output.
+This runs `main_planisphere.sh --theme default` inside the container, and
+removes the container when it finishes. The repository directory is shared with
+the container, so the output appears in the `output` directory, replacing any
+previous output.
 
-The container runs as root, so the files it creates will be owned by root. To create them as your own user instead,
-run:
+The container runs as root, so the files it creates will be owned by root. To
+create them as your own user instead, run:
 
 ```
 docker compose run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp python
