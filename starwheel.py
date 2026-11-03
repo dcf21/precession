@@ -5,7 +5,7 @@
 # The python script in this file makes the various parts of a precession
 # planisphere.
 #
-# Copyright (C) 2014-2024 Dominic Ford <https://dcford.org.uk/>
+# Copyright (C) 2014-2026 Dominic Ford <https://dcford.org.uk/>
 #
 # This code is free software; you can redistribute it and/or modify it under
 # the terms of the GNU General Public License as published by the Free Software
@@ -63,6 +63,17 @@ class StarWheel(BaseComponent):
 
     @staticmethod
     def ra_dec_to_ecliptic_coordinates(ra: float, dec: float) -> Tuple[float, float]:
+        """
+        Convert a position from right ascension and declination into ecliptic coordinates, using the inclination of
+        the ecliptic at J2000.
+
+        :param ra:
+            Right ascension, hours.
+        :param dec:
+            Declination, degrees.
+        :return:
+            Tuple of (ecliptic longitude, ecliptic latitude), degrees.
+        """
         ra = float(ra)
         dec = float(dec)
 
