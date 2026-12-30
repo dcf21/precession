@@ -62,6 +62,7 @@ for language in text.text:
             'dir_out': 'output/planispheres',
             'ns': "S" if southern else "N",
             'ns_full': 'southern' if southern else 'northern',
+            'cardinal': 'south' if southern else 'north',
             'lang': language,
         }
 
@@ -93,6 +94,9 @@ for language in text.text:
 
         with open("doc/tmp/lat.tex", "wt") as f:
             f.write(r"{ns_full}".format(**subs))
+
+        with open("doc/tmp/cardinal.tex", "wt") as f:
+            f.write(r"{cardinal}".format(**subs))
 
         # Wait for cairo to wake up and close the files
         time.sleep(1)

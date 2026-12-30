@@ -35,6 +35,9 @@
 \renewcommand{\headrulewidth}{0pt}
 \renewcommand{\footrulewidth}{0pt}}
 
+% The name of the pole shown by this planisphere: either north or south
+\newcommand{\cardinal}{\input{tmp/cardinal}\unskip}
+
 \title{Demonstrating the precession of the equinoxes with a planisphere}
 \author{Dominic Ford}
 \date{March 2019}
@@ -122,11 +125,11 @@ precession of the equinoxes!}
 \section*{How to use your planisphere}
 
 On this special design of planisphere, the sky is projected onto the star wheel
-with the north ecliptic pole at the center. The grey lines marked onto the
+with the {\cardinal} ecliptic pole at the center. The grey lines marked onto the
 transparent plastic window indicate the right ascension and declination of the
 stars behind.
 
-As the star wheel is rotated, the position of the north celestial pole turns in
+As the star wheel is rotated, the position of the {\cardinal} celestial pole turns in
 circles around the ecliptic pole, simulating how the celestial coordinates of
 stars change over time due to the precession of the equinoxes.
 

@@ -31,9 +31,9 @@ text: Dict[str, dict] = {
             "instructions_4": (
                 r"The precession of the equinoxes is a gradual changing in the direction of the Earth's rotation axis, which causes the position of the celestial poles to drift through the constellations at a continuous rate of roughly 20 arcseconds per year. Although this effect is small on short timescales, the accumulated drift adds up to about one Moon diameter per century. Currently the Earth's north celestial pole points close to the star Polaris, but this will not always be the case. By 2500, Polaris will be several degrees away from the true celestial pole.",
                 r"",
-                r"This special design of planisphere demonstrates the effect. The sky is projected onto the star wheel with the north ecliptic pole at the center. The grey lines marked onto the transparent plastic window mark the right ascension and declination of the stars behind.",
+                r"This special design of planisphere demonstrates the effect. The sky is projected onto the star wheel with the {cardinal} ecliptic pole at the center. The grey lines marked onto the transparent plastic window mark the right ascension and declination of the stars behind.",
                 r"",
-                r"As the star wheel is rotated, the position of the north celestial pole turns in circles around the ecliptic pole, simulating how the celestial coordinates of stars change over time due to the precession of the equinoxes.",
+                r"As the star wheel is rotated, the position of the {cardinal} celestial pole turns in circles around the ecliptic pole, simulating how the celestial coordinates of stars change over time due to the precession of the equinoxes.",
                 r""),
             "more_info": "For more information, see https://in-the-sky.org/precession       \u00A9 Dominic Ford 2014\u20132027.",
             "glue_here": "GLUE HERE",

@@ -79,6 +79,7 @@ class Holder(BaseComponent):
         is_southern: bool = settings['southern']
         latitude: float = 90 - inclination_ecliptic
         language: str = settings['language']
+        cardinal_name: str = "north" if not is_southern else "south"
 
         context.set_font_size(0.9)
 
@@ -162,8 +163,11 @@ class Holder(BaseComponent):
         # Write the cardinal points around the horizon of the viewing window
         context.set_font_style(bold=True)
 
+        # Omit the label at the top of the viewing window, which would collide with the label for the year 2000
+        ra_hour_omit: int = 18 if not is_southern else 6
+
         for ra_hour in range(0, 24, 3):
-            if ra_hour != 18:
+            if ra_hour != ra_hour_omit:
                 txt: str = "RA {:.0f}h".format(float(ra_hour))
                 cardinal(txt, (180 - ra_hour * 180 / 12) if not is_southern else (0 - ra_hour * 180 / 12))
 
@@ -242,7 +246,7 @@ class Holder(BaseComponent):
 
         # Second column of instructions
         context.text_wrapped(
-            text=text[language]['instructions_2'].format(cardinal="north" if not is_southern else "south"),
+            text=text[language]['instructions_2'].format(cardinal=cardinal_name),
             x=0, y=-3.0 * unit_cm, width=4.5 * unit_cm, justify=-1,
             h_align=0, v_align=1, rotation=0)
 
@@ -254,7 +258,7 @@ class Holder(BaseComponent):
 
         # Write explanatory text on the back of the planisphere
         context.text_wrapped(
-            text=text[language]['instructions_4'],
+            text=[line.format(cardinal=cardinal_name) for line in text[language]['instructions_4']],
             x=0, y=6.2 * unit_cm, width=12 * unit_cm, justify=-1,
             h_align=0, v_align=1, rotation=0.5 * unit_rev)
 
