@@ -45,7 +45,7 @@ from starwheel import StarWheel
 os.system("rm -Rf output")
 os.system("mkdir -p output/planispheres output/planisphere_parts")
 
-arguments: Dict[str, Union[int, str]] = fetch_command_line_arguments()
+arguments: Dict[str, Union[str, bool]] = fetch_command_line_arguments()
 theme: str = arguments['theme']
 
 # Render planisphere in all available languages
