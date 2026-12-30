@@ -23,15 +23,17 @@ Define a common command-line interface which is shared between all the scripts.
 
 import argparse
 
-from typing import Dict
+from typing import Dict, Union
 
 
-def fetch_command_line_arguments(default_filename: str = '') -> Dict[str, str]:
+def fetch_command_line_arguments(default_filename: str = '', allow_southern: bool = False) -> Dict[str, Union[str, bool]]:
     """
     Read input parameters from the command line
 
     :param default_filename:
         The filename to use for the output, without a file type suffix, if none is specified on the command line.
+    :param allow_southern:
+        Whether this component can be rendered for either hemisphere.
     :return:
         Dictionary of command-line arguments
     """
@@ -43,10 +45,16 @@ def fetch_command_line_arguments(default_filename: str = '') -> Dict[str, str]:
                         help="Filename for output, without a file type suffix.")
     parser.add_argument('--theme', dest='theme', choices=["default", "dark"], default="default",
                         help="Color theme to be used in the precession planisphere.")
+    if allow_southern:
+        parser.add_argument('--southern', action='store_true',
+                            help="Render the southern hemisphere.")
     args = parser.parse_args()
 
-    return {
+    arguments: Dict[str, Union[str, bool]] = {
         "img_format": args.img_format,
         "filename": args.filename,
         "theme": args.theme
     }
+    if allow_southern:
+        arguments["southern"] = args.southern
+    return arguments

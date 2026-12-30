@@ -35,6 +35,11 @@ You can download these here: <https://in-the-sky.org/precession/>
 
 To make the default planisphere models, run the shell script `main_planisphere.sh`.
 
+To render the holder or star wheel individually, run `python3 holder.py` or
+`python3 starwheel.py`. These default to the northern hemisphere; add
+`--southern` for the southern hemisphere. Use `--format` and `--output` to
+select the image format and output filename.
+
 ### Running in Docker
 
 The scripts need Python 3 with the `cairocffi` and `numpy` packages, and LaTeX

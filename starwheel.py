@@ -282,7 +282,7 @@ class StarWheel(BaseComponent):
 # Do it right away if we're run as a script
 if __name__ == "__main__":
     # Fetch command line arguments passed to us
-    arguments = fetch_command_line_arguments(default_filename=StarWheel().default_filename())
+    arguments = fetch_command_line_arguments(default_filename=StarWheel().default_filename(), allow_southern=True)
 
     # Render the star wheel for the planisphere
     StarWheel(settings={
