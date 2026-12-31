@@ -5,7 +5,7 @@
 # The python script in this file tests the scripts which make the various parts
 # of a precession planisphere.
 #
-# Copyright (C) 2014-2026 Dominic Ford <https://dcford.org.uk/>
+# Copyright (C) 2014-2027 Dominic Ford <https://dcford.org.uk/>
 #
 # This code is free software; you can redistribute it and/or modify it under
 # the terms of the GNU General Public License as published by the Free Software
